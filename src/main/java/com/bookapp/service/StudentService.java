@@ -1,0 +1,32 @@
+package com.bookapp.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.bookapp.Repo.StudentRepository;
+import com.bookapp.model.Student;
+
+@Service
+public class StudentService {
+	@Autowired
+	private StudentRepository studentRepository;
+	
+	public Student saveStudent(Student student ) {
+		return studentRepository.save(student);
+	}
+	
+	public List<Student> getAllStudent(){
+		return studentRepository.findAll();
+	}
+	
+	public Student updateStudent(Student student) {
+		return studentRepository.save(student);
+	}
+	
+	public void deleteStudent(Long id) {
+		studentRepository.deleteById(id);
+	}
+
+}
